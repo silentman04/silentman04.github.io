@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manu Vardhan — Projects &amp; Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Manu Vardhan (silentman04) — Android apps, Windows hardware utilities, wearable watchfaces, and interactive web tools."
+  />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #14181f;
+      --surface-hover: #1a2029;
+      --border: rgba(255, 255, 255, 0.1);
+      --primary: #7dd3fc;
+      --primary-text: #08121a;
+      --accent: #a7f3d0;
+      --text: #f3f5f8;
+      --muted: #9aa5b4;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f4f8;
+      --border: rgba(15, 23, 42, 0.1);
+      --primary: #0369a1;
+      --primary-text: #ffffff;
+      --accent: #047857;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-handle {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero / About Placeholder */
+    .hero {
+      padding: 64px 0 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-bio {
+      margin: 0 0 26px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .placeholder-note {
+      display: inline-block;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    /* Projects Section */
+    section {
+      padding: 32px 0 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .category-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--text) 6%, transparent);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card-link.live {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .card-link.repo {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .card-link.repo:hover {
+      border-color: var(--primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 44px 0 24px;
+      }
+      .nav-link {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span>Manu Vardhan</span>
+        <span class="brand-handle">@silentman04</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="https://github.com/silentman04" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="theme-btn" id="themeToggle" type="button">Light Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TODO: Customize this header/about section with your role, bio, and CV/contact links -->
+    <section class="hero" id="about">
+      <span class="eyebrow">Portfolio · Selected Projects</span>
+      <h1>Manu Vardhan</h1>
+      <div class="placeholder-note">
+        <strong>About / Headline Placeholder:</strong> Add a short 2–3 sentence intro here (e.g.,
+        your role, focus areas, and what you're currently building or looking for).
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/silentman04"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Profile
+        </a>
+        <!-- Optional: Add a CV/Resume PDF or LinkedIn link here later -->
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">
+            Each card links to its dedicated showcase page and open-source repository.
+          </p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="android">Android</button>
+          <button class="filter-btn" type="button" data-filter="utility">Desktop &amp; Wearables</button>
+          <button class="filter-btn" type="button" data-filter="web">Web</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- 1. Winter Chime -->
+        <article class="card" data-category="android">
+          <div>
+            <div class="card-top">
+              <span class="category-badge">Android App</span>
+            </div>
+            <h3>Winter Chime</h3>
+            <p>
+              Minimal, battery-optimized interval chime app with 3 synthesized 16-bit PCM tones,
+              true OLED black dark mode, Material 3 Dynamic Color, and zero internet permissions.
+            </p>
+            <div class="tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Material 3</span>
+              <span class="tag">AlarmManager</span>
+              <span class="tag">100% Offline</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="card-link live" href="https://silentman04.github.io/Winter_Chime/">Live Page</a>
+            <a
+              class="card-link repo"
+              href="https://github.com/silentman04/Winter_Chime"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Wandering Watch -->
+        <article class="card" data-category="android">
+          <div>
+            <div class="card-top">
+              <span class="category-badge">Android App</span>
+            </div>
+            <h3>Wandering Watch</h3>
+            <p>
+              Power-efficient 1-bit monochrome pixel art AMOLED desk clock featuring automatic
+              Day/Night celestial skies, a wandering cat companion, and burn-in protection.
+            </p>
+            <div class="tags">
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">1-Bit Pixel Art</span>
+              <span class="tag">OLED Black</span>
+              <span class="tag">100% Offline</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="card-link live" href="https://silentman04.github.io/Wandering_Watch/">Live Page</a>
+            <a
+              class="card-link repo"
+              href="https://github.com/silentman04/Wandering_Watch"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. OmenGlow -->
+        <article class="card" data-category="utility">
+          <div>
+            <div class="card-top">
+              <span class="category-badge">Windows Utility</span>
+            </div>
+            <h3>OmenGlow</h3>
+            <p>
+              Ultra-lightweight standalone 4-zone RGB keyboard lighting utility for HP OMEN 16
+              (am0279tx) with a 0.9 MB RAM footprint, live battery telemetry, and zero fan interference.
+            </p>
+            <div class="tags">
+              <span class="tag">Windows x64</span>
+              <span class="tag">0.9 MB RAM</span>
+              <span class="tag">Hardware Control</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="card-link live" href="https://silentman04.github.io/OmenGlow/">Live Page</a>
+            <a
+              class="card-link repo"
+              href="https://github.com/silentman04/OmenGlow"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Galaxy Fit3 Dual-Timezone Watch Face -->
+        <article class="card" data-category="utility">
+          <div>
+            <div class="card-top">
+              <span class="category-badge">Wearable Watch Face</span>
+            </div>
+            <h3>Galaxy Fit3 Dual-Timezone Watch Face</h3>
+            <p>
+              A 256×402 rounded-rectangle UK ↔ India dual-timezone analog dial pack for Samsung
+              Galaxy Fit3 (SM-R390), enabling dual-time tracking on non-Samsung Android phones.
+            </p>
+            <div class="tags">
+              <span class="tag">256×402 OLED</span>
+              <span class="tag">FitFace Studio</span>
+              <span class="tag">PowerShell</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a
+              class="card-link live"
+              href="https://silentman04.github.io/galaxy-fit3-dual-timezone-watchface/"
+            >
+              Live Page
+            </a>
+            <a
+              class="card-link repo"
+              href="https://github.com/silentman04/galaxy-fit3-dual-timezone-watchface"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Managed Democracy / Helldivers 2 Kill Math -->
+        <article class="card" data-category="web">
+          <div>
+            <div class="card-top">
+              <span class="category-badge">Interactive Web Tool</span>
+            </div>
+            <h3>Helldivers 2 Kill Math</h3>
+            <p>
+              Galactic damage calculator and tactical ballistics matrix modeling armor penetration,
+              durable damage, enemy body-part breakdowns, and what-if weapon scenarios.
+            </p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Damage Engine</span>
+              <span class="tag">Interactive Matrix</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="card-link live" href="https://silentman04.github.io/managed-democracy/">
+              Live Page
+            </a>
+            <a
+              class="card-link repo"
+              href="https://github.com/silentman04/managed-democracy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source Code
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Manu Vardhan · <a href="https://github.com/silentman04" target="_blank" rel="noopener noreferrer">github.com/silentman04</a></span>
+    <span>Hosted on GitHub Pages</span>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      let theme = localStorage.getItem("hub-theme") || (prefersLight ? "light" : "dark");
+
+      function applyTheme(next) {
+        theme = next;
+        if (next === "light") {
+          root.setAttribute("data-theme", "light");
+          themeBtn.textContent = "Dark Mode";
+        } else {
+          root.removeAttribute("data-theme");
+          themeBtn.textContent = "Light Mode";
+        }
+        localStorage.setItem("hub-theme", next);
+      }
+
+      applyTheme(theme);
+      themeBtn.addEventListener("click", function () {
+        applyTheme(theme === "light" ? "dark" : "light");
+      });
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".card");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+
+          cards.forEach(function (card) {
+            const cat = card.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
